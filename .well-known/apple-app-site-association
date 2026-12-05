@@ -1,0 +1,13 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["TEAMID.app.hopdrop.ios", "TEAMID.app.hopdrop.mac"],
+        "components": [
+          { "/": "/t", "comment": "Invite links: /t#<ticket>" },
+          { "/": "/t/", "comment": "Same, with trailing slash" }
+        ]
+      }
+    ]
+  }
+}
