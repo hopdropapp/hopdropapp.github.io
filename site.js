@@ -5,7 +5,8 @@
     mac: null,      // e.g. https://apps.apple.com/app/id… or a GitHub Releases .dmg
     ios: null,      // https://apps.apple.com/app/id…
     android: null,  // https://play.google.com/store/apps/details?id=…
-    windows: null   // e.g. a GitHub Releases installer
+    windows: null,  // e.g. a GitHub Releases installer
+    linux: null     // e.g. a GitHub Releases AppImage or .deb
   };
 
   var STRINGS = {
@@ -61,11 +62,12 @@
   var platform = /iPhone|iPad|iPod/.test(ua) || isIPad ? 'ios'
     : /Android/.test(ua) ? 'android'
     : /Windows/.test(ua) ? 'windows'
+    : /Linux|X11|CrOS/.test(ua) ? 'linux'
     : /Macintosh|Mac OS X/.test(ua) ? 'mac' : 'other';
   var inAppBrowser = /MicroMessenger|QQ\/|Weibo|DingTalk|FBAN|FBAV|Instagram|Line\//i.test(ua);
 
   // Platform cards: <div class="platforms" data-platforms></div>
-  var NAMES = { mac: 'macOS', ios: 'iPhone & iPad', android: 'Android', windows: 'Windows' };
+  var NAMES = { mac: 'macOS', ios: 'iPhone & iPad', android: 'Android', windows: 'Windows', linux: 'Linux' };
   document.querySelectorAll('[data-platforms]').forEach(function (box) {
     Object.keys(NAMES).forEach(function (k) {
       var href = DOWNLOADS[k];
