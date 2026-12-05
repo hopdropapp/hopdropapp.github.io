@@ -1,9 +1,9 @@
 # Hopdrop site
 
-Static pages for Hopdrop, served free by GitHub Pages at https://hopdrop-to-you.github.io. No backend, no analytics, no third-party requests.
+Static pages for Hopdrop, served free by GitHub Pages at https://hopdropapp.github.io. No backend, no analytics, no third-party requests.
 
 - `/` home page with download links
-- `/t#<ticket>` invite links, e.g. `https://hopdrop-to-you.github.io/t#…`. The QR code in the app is this same link. Everything after `#` stays in the browser and never reaches GitHub.
+- `/t#<ticket>` invite links, e.g. `https://hopdropapp.github.io/t#…`. The QR code in the app is this same link. Everything after `#` stays in the browser and never reaches GitHub.
 - `/.well-known/` files that let iOS, macOS and Android open invite links straight in the app
 
 ## How an invite link opens
@@ -21,8 +21,8 @@ The link can also be pasted into Hopdrop's receive box.
 ## Before the first app release
 
 1. `site.js`: fill `DOWNLOADS` with the store and release URLs.
-2. `.well-known/apple-app-site-association`: replace `TEAMID` with the Apple Developer Team ID and set the real bundle IDs. In Xcode add the Associated Domains capability with `applinks:hopdrop-to-you.github.io`.
-3. `.well-known/assetlinks.json`: set the Android package name and the SHA-256 fingerprint of the release signing certificate (from Play Console, App integrity). Add an `intent-filter` with `android:autoVerify="true"` for `https://hopdrop-to-you.github.io/t`.
+2. `.well-known/apple-app-site-association`: replace `TEAMID` with the Apple Developer Team ID and set the real bundle IDs. In Xcode add the Associated Domains capability with `applinks:hopdropapp.github.io`.
+3. `.well-known/assetlinks.json`: set the Android package name and the SHA-256 fingerprint of the release signing certificate (from Play Console, App integrity). Add an `intent-filter` with `android:autoVerify="true"` for `https://hopdropapp.github.io/t`.
 4. Windows: the installer registers the `hopdrop://` protocol.
 
 `.nojekyll` must stay: without it GitHub Pages skips the `.well-known` folder.
