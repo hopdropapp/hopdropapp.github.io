@@ -16,7 +16,8 @@
   var ALL_RELEASES = 'https://github.com/' + REPO + '/releases';
   var RELEASES = {
     windows: { tag: 'windows-v', main: /-x64-setup\.exe$/i, alt: /-arm64-setup\.exe$/i },
-    mac: { tag: 'macos-v', main: /\.dmg$/i }
+    // The disk image when a release has one, else the zip the app updates from.
+    mac: { tag: 'macos-v', main: [/\.dmg$/i, /-macos\.zip$/i] }
   };
 
   var STRINGS = {
@@ -36,7 +37,7 @@
       windowsArm: 'ARM PC (Snapdragon)? Get the ARM64 version.',
       windowsX64: 'Not an ARM PC? Get the x64 version.',
       macButton: 'Download for Mac',
-      macNeeds: 'macOS 26 or later.',
+      macNeeds: 'macOS 26 or later. Open the download and move Hopdrop to Applications, where it keeps itself up to date.',
       footer: 'This site is static and has no analytics. Invite links keep everything after # on your device.',
       inviteTitle: 'Someone wants to send you files',
       inviteLead: 'This link connects you straight to their Hopdrop. It works once and expires after a few minutes.',
@@ -64,7 +65,7 @@
       windowsArm: 'ARM 电脑（骁龙）？下载 ARM64 版。',
       windowsX64: '不是 ARM 电脑？下载 x64 版。',
       macButton: '下载 Mac 版',
-      macNeeds: 'macOS 26 或更高版本。',
+      macNeeds: 'macOS 26 或更高版本。打开下载的文件，把 Hopdrop 拖到「应用程序」文件夹，它会在那里自动更新。',
       footer: '本站是静态页面，没有任何统计。邀请链接中 # 之后的内容只留在你的设备上。',
       inviteTitle: '有人想给你发文件',
       inviteLead: '这个链接会把你直接连到对方的 Hopdrop。只能用一次，几分钟后失效。',
@@ -170,8 +171,13 @@
         if (rel.draft || rel.prerelease || rel.tag_name.indexOf(spec.tag) !== 0) return;
         var version = rel.tag_name.slice(spec.tag.length);
         if (!/^\d+\.\d+\.\d+$/.test(version) || (best && !newer(version, best.version))) return;
-        var asset = function (re) {
-          var a = re && (rel.assets || []).filter(function (a) { return re.test(a.name); })[0];
+        // The first pattern a file of the release matches.
+        var asset = function (res) {
+          var a = null;
+          [].concat(res || []).some(function (re) {
+            a = (rel.assets || []).filter(function (f) { return re.test(f.name); })[0];
+            return a;
+          });
           return a ? a.browser_download_url : null;
         };
         best = { version: version, page: rel.html_url, main: asset(spec.main), alt: asset(spec.alt) };

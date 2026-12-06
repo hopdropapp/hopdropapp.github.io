@@ -25,7 +25,7 @@ Each platform has its own version and tags in [hopdropapp/hopdrop](https://githu
 | Platform | Main button | Also offered |
 | --- | --- | --- |
 | Windows | `Hopdrop-Windows-<version>-x64-setup.exe` | `…-arm64-setup.exe` for ARM (Snapdragon) PCs. On an ARM PC whose browser says so (Edge, Chrome), the two swap. |
-| macOS | the release's `.dmg` | |
+| macOS | the release's `.dmg`, or `Hopdrop-<version>-macos.zip` if it has none | |
 
 A platform with no release yet shows "Coming soon". If GitHub doesn't answer (it allows 60 requests an hour per visitor's address; answers are kept for 10 minutes in the tab), the buttons link to all releases. The visitor's own platform comes first.
 
