@@ -8,6 +8,8 @@
   --hop-deep: #C93F0B;
   --soft: #FFE9DF;
   --soft-text: #9A3108;
+  --warm: #FFF4EE;
+  --warm-line: #FFD9C8;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -21,6 +23,8 @@
     --hop-deep: #FF8A5C;
     --soft: #3A2218;
     --soft-text: #FFB696;
+    --warm: #2A1B14;
+    --warm-line: #4A2C1E;
   }
 }
 * { box-sizing: border-box; }
@@ -124,6 +128,9 @@ body.home footer p { margin: 0; }
 .top nav a:hover { color: var(--ink); }
 .top nav a:focus-visible, .links a:focus-visible { outline: 3px solid var(--hop); outline-offset: 2px; border-radius: 4px; }
 .top nav .gh { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); }
+.top nav .sponsor { display: inline-flex; align-items: center; gap: 6px; color: var(--ink); padding: 4px 12px; border: 1px solid var(--warm-line); border-radius: 999px; background: var(--warm); }
+.top nav .sponsor svg { color: var(--hop); }
+.top nav .sponsor:hover { border-color: var(--hop); }
 .hero { display: flex; flex-direction: column; gap: 16px; max-width: 720px; padding-top: 28px; }
 .hero h1 { font-size: 44px; margin: 0; }
 .cta .btn { flex: 0 1 auto; }
@@ -140,6 +147,11 @@ h3 { margin: 0; font-size: 17px; }
 .feature p { color: var(--muted); font-size: 15px; text-wrap: pretty; }
 .gallery .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: 24px 20px; }
 .download { max-width: 560px; }
+.sponsor-card { max-width: 560px; display: flex; align-items: center; gap: 22px; padding: 22px 24px; border-radius: 18px; background: var(--warm); border: 1px solid var(--warm-line); }
+.sponsor-card .hop-heart { flex-shrink: 0; color: var(--hop); }
+.sponsor-card h2 { font-size: 22px; }
+.sponsor-card p { color: var(--muted); font-size: 15px; margin: 4px 0 14px; text-wrap: pretty; }
+.sponsor-card .btn { min-height: 42px; }
 .links { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0; }
 .links a { color: var(--hop-deep); }
 footer .links a { color: inherit; }
@@ -152,4 +164,5 @@ footer .links a { color: inherit; }
   .hero { padding-top: 16px; }
   .hero h1 { font-size: 32px; }
   .gallery .grid { grid-template-columns: 1fr; }
+  .sponsor-card { flex-direction: column; align-items: flex-start; gap: 12px; }
 }
