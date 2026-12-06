@@ -1,12 +1,22 @@
-// Shared by every page. No analytics, no third-party requests.
+// Shared by every page. No analytics. The only request off this site asks
+// GitHub's public API for the newest releases.
 (function () {
-  // Fill these in as each build ships. null shows "Coming soon".
+  // Fill these in as each store build ships. null shows "Coming soon".
+  // macOS and Windows come from GitHub Releases instead, see RELEASES below.
   var DOWNLOADS = {
-    mac: null,      // e.g. https://apps.apple.com/app/id… or a GitHub Releases .dmg
     ios: null,      // https://apps.apple.com/app/id…
     android: null,  // https://play.google.com/store/apps/details?id=…
-    windows: null,  // e.g. a GitHub Releases installer
     linux: null     // e.g. a GitHub Releases AppImage or .deb
+  };
+
+  // Each platform has its own version and tags (windows-v1.2.3, macos-v1.2.3),
+  // so GitHub's single "latest release" can be either one. The page asks
+  // GitHub for the newest finished release of each platform instead.
+  var REPO = 'hopdropapp/hopdrop';
+  var ALL_RELEASES = 'https://github.com/' + REPO + '/releases';
+  var RELEASES = {
+    windows: { tag: 'windows-v', main: /-x64-setup\.exe$/i, alt: /-arm64-setup\.exe$/i },
+    mac: { tag: 'macos-v', main: /\.dmg$/i }
   };
 
   var STRINGS = {
@@ -19,6 +29,14 @@
       soon: 'Coming soon',
       download: 'Download',
       thisDevice: 'This device',
+      version: 'Version {v}',
+      fromGitHub: 'Download from GitHub',
+      windowsButton: 'Download for Windows',
+      windowsNeeds: 'Windows 10 (version 2004) or later. The installer lets Hopdrop through Windows Firewall, so nearby devices can find this PC.',
+      windowsArm: 'ARM PC (Snapdragon)? Get the ARM64 version.',
+      windowsX64: 'Not an ARM PC? Get the x64 version.',
+      macButton: 'Download for Mac',
+      macNeeds: 'macOS 26 or later.',
       footer: 'This site is static and has no analytics. Invite links keep everything after # on your device.',
       inviteTitle: 'Someone wants to send you files',
       inviteLead: 'This link connects you straight to their Hopdrop. It works once and expires after a few minutes.',
@@ -39,6 +57,14 @@
       soon: '即将推出',
       download: '下载',
       thisDevice: '当前设备',
+      version: '版本 {v}',
+      fromGitHub: '从 GitHub 下载',
+      windowsButton: '下载 Windows 版',
+      windowsNeeds: 'Windows 10（版本 2004）或更高版本。安装程序会让 Hopdrop 通过 Windows 防火墙，附近的设备才能找到这台电脑。',
+      windowsArm: 'ARM 电脑（骁龙）？下载 ARM64 版。',
+      windowsX64: '不是 ARM 电脑？下载 x64 版。',
+      macButton: '下载 Mac 版',
+      macNeeds: 'macOS 26 或更高版本。',
       footer: '本站是静态页面，没有任何统计。邀请链接中 # 之后的内容只留在你的设备上。',
       inviteTitle: '有人想给你发文件',
       inviteLead: '这个链接会把你直接连到对方的 Hopdrop。只能用一次，几分钟后失效。',
@@ -66,21 +92,119 @@
     : /Macintosh|Mac OS X/.test(ua) ? 'mac' : 'other';
   var inAppBrowser = /MicroMessenger|QQ\/|Weibo|DingTalk|FBAN|FBAV|Instagram|Line\//i.test(ua);
 
-  // Platform cards: <div class="platforms" data-platforms></div>
+  // Platform list: <div class="platforms" data-platforms></div>
+  // Platforms with a release get a download block, the visitor's own first;
+  // the rest are small "Coming soon" tiles.
   var NAMES = { mac: 'macOS', ios: 'iPhone & iPad', android: 'Android', windows: 'Windows', linux: 'Linux' };
-  document.querySelectorAll('[data-platforms]').forEach(function (box) {
-    Object.keys(NAMES).forEach(function (k) {
-      var href = DOWNLOADS[k];
-      var el = document.createElement(href ? 'a' : 'div');
-      el.className = 'platform' + (k === platform ? ' current' : '');
-      if (href) { el.href = href; el.rel = 'noopener'; }
-      var b = document.createElement('b'); b.textContent = NAMES[k];
-      var s = document.createElement('span'); s.className = 'small';
-      s.textContent = (href ? t('download') : t('soon')) + (k === platform ? ' · ' + t('thisDevice') : '');
-      el.appendChild(b); el.appendChild(s);
-      box.appendChild(el);
-    });
-  });
+  var ORDER = ['mac', 'windows', 'ios', 'android', 'linux'];
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('[data-platforms]'));
+  var isArm = false;
 
-  window.Hopdrop = { t: t, platform: platform, inAppBrowser: inAppBrowser, downloads: DOWNLOADS };
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text) e.textContent = text;
+    return e;
+  }
+  function link(tag, cls, href, text) {
+    var a = el(href ? 'a' : tag, cls, text);
+    if (href) { a.href = href; a.rel = 'noopener'; }
+    return a;
+  }
+
+  // releases: { windows: {version, main, alt} | null, … }, or null while
+  // unknown (loading, or GitHub didn't answer): then link to all releases.
+  function render(releases) {
+    var blocks = ORDER.filter(function (k) { return RELEASES[k] && (!releases || releases[k]); });
+    blocks.sort(function (a, b) { return (b === platform) - (a === platform); });
+    var tiles = ORDER.filter(function (k) { return blocks.indexOf(k) < 0; });
+
+    boxes.forEach(function (box) {
+      box.textContent = '';
+      blocks.forEach(function (k) {
+        var r = releases && releases[k];
+        var d = el('div', 'dl' + (k === platform ? ' current' : ''));
+        var head = el('div', 'dl-head');
+        head.appendChild(el('b', '', NAMES[k]));
+        if (k === platform) head.appendChild(el('span', 'small', t('thisDevice')));
+        d.appendChild(head);
+
+        // On an ARM PC the ARM64 installer leads; x64 runs there too, emulated.
+        var main = r && r.main, alt = r && r.alt, altText = 'windowsArm';
+        if (k === 'windows' && isArm && alt) { main = r.alt; alt = r.main; altText = 'windowsX64'; }
+        var row = el('div', 'dl-row');
+        row.appendChild(link('a', 'btn primary', main || (r && r.page) || ALL_RELEASES,
+          r ? t(k + 'Button') : t('fromGitHub')));
+        if (r) row.appendChild(el('span', 'small', t('version').replace('{v}', r.version)));
+        d.appendChild(row);
+
+        var needs = el('p', 'small', t(k + 'Needs'));
+        if (alt) { needs.appendChild(document.createTextNode(' ')); needs.appendChild(link('a', '', alt, t(altText))); }
+        d.appendChild(needs);
+        box.appendChild(d);
+      });
+
+      var grid = el('div', 'tiles');
+      tiles.forEach(function (k) {
+        var href = DOWNLOADS[k];
+        var tile = link('div', 'platform' + (k === platform ? ' current' : ''), href);
+        tile.appendChild(el('b', '', NAMES[k]));
+        tile.appendChild(el('span', 'small', (href ? t('download') : t('soon')) + (k === platform ? ' · ' + t('thisDevice') : '')));
+        grid.appendChild(tile);
+      });
+      box.appendChild(grid);
+    });
+  }
+
+  // "1.2.3" → [1, 2, 3], for picking the highest version.
+  function newer(a, b) {
+    var x = a.split('.').map(Number), y = b.split('.').map(Number);
+    for (var i = 0; i < 3; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
+    return false;
+  }
+  function pick(list) {
+    var out = {};
+    Object.keys(RELEASES).forEach(function (k) {
+      var spec = RELEASES[k], best = null;
+      list.forEach(function (rel) {
+        if (rel.draft || rel.prerelease || rel.tag_name.indexOf(spec.tag) !== 0) return;
+        var version = rel.tag_name.slice(spec.tag.length);
+        if (!/^\d+\.\d+\.\d+$/.test(version) || (best && !newer(version, best.version))) return;
+        var asset = function (re) {
+          var a = re && (rel.assets || []).filter(function (a) { return re.test(a.name); })[0];
+          return a ? a.browser_download_url : null;
+        };
+        best = { version: version, page: rel.html_url, main: asset(spec.main), alt: asset(spec.alt) };
+      });
+      out[k] = best;
+    });
+    return out;
+  }
+
+  if (boxes.length) {
+    // GitHub usually answers at once; if it's slow, show links to all releases meanwhile.
+    var answered = false;
+    setTimeout(function () { if (!answered) render(null); }, 1500);
+    var KEY = 'hopdrop-releases', MAX_AGE = 10 * 60 * 1000;
+    var cached = null;
+    try { cached = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    var arch = navigator.userAgentData && navigator.userAgentData.getHighEntropyValues
+      ? navigator.userAgentData.getHighEntropyValues(['architecture']).then(function (v) { isArm = v.architecture === 'arm'; }, function () {})
+      : Promise.resolve();
+    var releases = cached && Date.now() - cached.at < MAX_AGE ? Promise.resolve(cached.releases)
+      : fetch('https://api.github.com/repos/' + REPO + '/releases?per_page=100', {
+          headers: { Accept: 'application/vnd.github+json' }, referrerPolicy: 'no-referrer', credentials: 'omit'
+        }).then(function (res) {
+          if (!res.ok) throw new Error(res.status);
+          return res.json();
+        }).then(function (list) {
+          var r = pick(list);
+          try { sessionStorage.setItem(KEY, JSON.stringify({ at: Date.now(), releases: r })); } catch (e) {}
+          return r;
+        });
+    Promise.all([releases, arch]).then(function (v) { answered = true; render(v[0]); },
+      function () { answered = true; arch.then(function () { render(null); }); });
+  }
+
+  window.Hopdrop = { t: t, platform: platform, inAppBrowser: inAppBrowser };
 })();

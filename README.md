@@ -1,6 +1,6 @@
 # Hopdrop site
 
-Static pages for Hopdrop, served free by GitHub Pages at https://hopdropapp.github.io. No backend, no analytics, no third-party requests.
+Static pages for Hopdrop, served free by GitHub Pages at https://hopdropapp.github.io. No backend, no analytics. The only request off the site is to GitHub's public API, for the newest releases.
 
 - `/` home page with download links
 - `/t#<ticket>` invite links, e.g. `https://hopdropapp.github.io/t#…`. The QR code in the app is this same link. Everything after `#` stays in the browser and never reaches GitHub.
@@ -18,12 +18,24 @@ Static pages for Hopdrop, served free by GitHub Pages at https://hopdropapp.gith
 
 The link can also be pasted into Hopdrop's receive box.
 
+## Download links
+
+Each platform has its own version and tags in [hopdropapp/hopdrop](https://github.com/hopdropapp/hopdrop/releases) (`windows-v0.1.0`, `macos-v…`), so GitHub's single "latest release" can be either one. `site.js` asks the GitHub API for the releases and, per platform, picks the highest `windows-v*` / `macos-v*` that is neither a draft nor a pre-release:
+
+| Platform | Main button | Also offered |
+| --- | --- | --- |
+| Windows | `Hopdrop-Windows-<version>-x64-setup.exe` | `…-arm64-setup.exe` for ARM (Snapdragon) PCs. On an ARM PC whose browser says so (Edge, Chrome), the two swap. |
+| macOS | the release's `.dmg` | |
+
+A platform with no release yet shows "Coming soon". If GitHub doesn't answer (it allows 60 requests an hour per visitor's address; answers are kept for 10 minutes in the tab), the buttons link to all releases. The visitor's own platform comes first.
+
+The other platforms are filled in by hand in `DOWNLOADS` in `site.js` once they ship.
+
 ## Before the first app release
 
-1. `site.js`: fill `DOWNLOADS` with the store and release URLs.
+1. `site.js`: fill `DOWNLOADS` with the store URLs as iPhone, Android and Linux ship.
 2. `.well-known/apple-app-site-association`: replace `TEAMID` with the Apple Developer Team ID and set the real bundle IDs. In Xcode add the Associated Domains capability with `applinks:hopdropapp.github.io`.
 3. `.well-known/assetlinks.json`: set the Android package name and the SHA-256 fingerprint of the release signing certificate (from Play Console, App integrity). Add an `intent-filter` with `android:autoVerify="true"` for `https://hopdropapp.github.io/t`.
-4. Windows: the installer registers the `hopdrop://` protocol.
 
 `.nojekyll` must stay: without it GitHub Pages skips the `.well-known` folder.
 
