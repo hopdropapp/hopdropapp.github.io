@@ -251,8 +251,9 @@
         d.appendChild(head);
 
         // On an ARM PC the ARM64 installer leads; x64 runs there too, emulated.
+        // Other ARM devices, such as Apple silicon Macs, get x64 first: most PCs are x64.
         var main = r && r.main, alt = r && r.alt, altText = 'windowsArm';
-        if (k === 'windows' && isArm && alt) { main = r.alt; alt = r.main; altText = 'windowsX64'; }
+        if (k === 'windows' && platform === 'windows' && isArm && alt) { main = r.alt; alt = r.main; altText = 'windowsX64'; }
         var row = el('div', 'dl-row');
         row.appendChild(link('a', 'btn primary', main || (r && r.page) || ALL_RELEASES,
           r ? t(k + 'Button') : t('fromGitHub')));
