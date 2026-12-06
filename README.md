@@ -5,6 +5,7 @@ Static pages for Hopdrop, served free by GitHub Pages at https://hopdropapp.gith
 - `/` home page with download links
 - `/t#<ticket>` invite links, e.g. `https://hopdropapp.github.io/t#…`. The QR code in the app is this same link. Everything after `#` stays in the browser and never reaches GitHub.
 - `/.well-known/` files that let iOS, macOS and Android open invite links straight in the app
+- `shots/` screenshots of the macOS app for the home page, taken from a Debug build's demo devices and saved as WebP (1600 px wide for the top one, 1200 px for the rest). The "Prototype" buttons a Debug build shows in demo mode were hidden for these shots; the released app has none.
 
 ## How an invite link opens
 

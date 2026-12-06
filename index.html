@@ -5,25 +5,157 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <title>Hopdrop</title>
-<meta name="description" content="Send files to anyone, nearby or across the internet. No account, no server.">
+<meta name="description" content="Send files and text to anyone, nearby or across the internet. No account, no server. Free and open source, for macOS and Windows.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="home">
+<header class="top">
+  <a class="brand" href="./"><img src="icon.svg" width="36" height="36" alt=""><b>Hopdrop</b></a>
+  <nav aria-label="Site" data-i18n-aria="navLabel">
+    <a href="#features" data-i18n="navFeatures">Features</a>
+    <a href="#download" data-i18n="navDownload">Download</a>
+    <a class="gh" href="https://github.com/hopdropapp/hopdrop" rel="noopener"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg><span data-i18n="navSource">Source code</span></a>
+  </nav>
+</header>
 <main>
-  <div class="brand"><img src="icon.svg" width="56" height="56" alt=""><b>Hopdrop</b></div>
-  <h1 data-i18n="tagline">Send files to anyone, nearby or across the internet. No account, no server.</h1>
-  <div class="card">
+  <section class="hero">
+    <h1 data-i18n="tagline">Send files to anyone, nearby or across the internet. No account, no server.</h1>
+    <p class="lead" data-i18n="lead">Hopdrop is a free, open-source app for macOS and Windows. Devices on your network show up on their own; anyone farther away gets a three-word code, a link or a QR code.</p>
+    <div class="row cta">
+      <a class="btn primary" href="#download" data-i18n="ctaDownload">Download</a>
+      <a class="btn" href="https://github.com/hopdropapp/hopdrop" rel="noopener" data-i18n="ctaSource">View on GitHub</a>
+    </div>
+  </section>
+
+  <figure class="shot hero-shot">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="shots/orbit-dark.webp">
+      <img src="shots/orbit-light.webp" width="1600" height="939" alt="Hopdrop on a Mac: six devices on two rings, Same network and Anywhere, around your own bubble labeled You. A batch is on its way to Studio Mac mini, the flight log is on the right, and the pocket and shelf run along the bottom." data-i18n-alt="altOrbit">
+    </picture>
+  </figure>
+
+  <div class="card summary">
     <ul>
       <li data-i18n="how1">Nearby devices show up on their own.</li>
       <li data-i18n="how2">Anyone else: share a three-word code, a link or a QR code.</li>
       <li data-i18n="how3">Files go straight from device to device, end-to-end encrypted.</li>
     </ul>
   </div>
-  <h2 data-i18n="get" style="margin: 8px 0 0; font-size: 20px">Get Hopdrop</h2>
-  <div class="platforms" data-platforms></div>
+
+  <section id="features" class="features" aria-labelledby="features-title">
+    <h2 id="features-title" data-i18n="featuresTitle">What Hopdrop does</h2>
+    <div class="grid">
+      <article class="feature">
+        <h3 data-i18n="nearbyTitle">Nearby, with no setup</h3>
+        <p data-i18n="nearbyBody">Devices on the same network appear around your own bubble on their own, found with mDNS. Click one to send it files, folders or a note.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="farTitle">Far away, with a code, QR or link</h3>
+        <p data-i18n="farBody">For anyone else, Hopdrop makes a three-word pickup code such as “maple river orbit”, an invite link and a QR code of that link; each works once and expires after ten minutes. They connect straight to you, through NAT. With no direct path, data can go through n0’s free public relays; turn Relay fallback off to stay direct, or add relays of your own.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="textTitle">Files and text</h3>
+        <p data-i18n="textBody">Send files and folders, an image from the clipboard, or text you paste or type. Text arrives as text they can copy, not as a file.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="pocketTitle">The pocket and the shelf</h3>
+        <p data-i18n="pocketBody">Put files in your pocket, then click one bubble or several to send the batch to each. The pocket stays filled until you start a new batch; earlier batches wait on the shelf beside it, to click or drag onto a bubble again.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="localsendTitle">Works with LocalSend</h3>
+        <p data-i18n="localsendBody">LocalSend apps on the same network show up as devices too, so you can trade files with phones and computers that run LocalSend. It’s on by default and can be turned off in Settings.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="visibleTitle">You choose who sees you</h3>
+        <p data-i18n="visibleBody">Be visible to everyone nearby, to paired devices only, or to no one. Pairing compares a safety number on both screens; paired devices can always reach you, and everyone else asks first.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="logTitle">Flight log and history</h3>
+        <p data-i18n="logBody">The flight log beside the stage shows what went lately; History keeps everything sent and received, only on your own device. Click received text there to copy it again. Removing an entry keeps the file.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="lookTitle">Six styles, Glass or Solid</h3>
+        <p data-i18n="lookBody">Hop, Courier, Chamber, Glide, Draft and Riso change shapes, type and the stage, not only colors. Each has a light and a dark version, and surfaces can be see-through Glass or opaque Solid.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="updatesTitle">Updates from inside the app</h3>
+        <p data-i18n="updatesBody">Settings › About shows whether you’re up to date, with the button to act on it. Automatic updates are on by default: Hopdrop checks every six hours and downloads in the background. Every update is verified before it installs.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="langTitle">Eight languages</h3>
+        <p data-i18n="langBody">English, 简体中文, 繁體中文, Español, Français, Deutsch, 日本語 and Português (Brasil). Hopdrop follows your system language, or you can pick one in Settings.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="serverTitle">No account, no server</h3>
+        <p data-i18n="serverBody">There is nothing to sign up for and no server of ours. Devices find each other with mDNS and the public Mainline DHT, and Hopdrop-to-Hopdrop transfers are end-to-end encrypted.</p>
+      </article>
+      <article class="feature">
+        <h3 data-i18n="platformTitle">macOS and Windows</h3>
+        <p data-i18n="platformBody">A native SwiftUI app for macOS 26 or later and a WinUI 3 app for Windows 10 (version 2004) or later, on x64 and ARM64 PCs. Both share one Rust core. iPhone, Android and Linux come later.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="gallery" aria-labelledby="gallery-title">
+    <h2 id="gallery-title" data-i18n="galleryTitle">A closer look</h2>
+    <div class="grid">
+      <figure class="shot">
+        <img src="shots/pocket.webp" width="1200" height="704" loading="lazy" decoding="async" alt="The bottom of the window: the pocket holds a batch of three files, and the shelf above it shows an earlier batch already sent to Studio Mac mini." data-i18n-alt="altPocket">
+        <figcaption data-i18n="capPocket">The pocket holds this batch; earlier ones wait on the shelf.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/far-code.webp" width="1200" height="704" loading="lazy" decoding="async" alt="The Someone far away card with the pickup code “maple river orbit”, on the DHT for ten minutes and good for one use." data-i18n-alt="altFar">
+        <figcaption data-i18n="capFar">A three-word pickup code for someone far away.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/far-qr.webp" width="1200" height="704" loading="lazy" decoding="async" alt="The QR & link tab of the same card: a QR code and the invite link it holds." data-i18n-alt="altQr">
+        <figcaption data-i18n="capQr">Or a QR code and an invite link.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/log.webp" width="1200" height="704" loading="lazy" decoding="async" alt="History listing eight transfers, sent and received, kept on this Mac only." data-i18n-alt="altLog">
+        <figcaption data-i18n="capLog">History keeps everything sent and received.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/settings-network.webp" width="1200" height="704" loading="lazy" decoding="async" alt="Network settings on the back of the window: reach, relay servers, relay fallback, VPN bypass, UPnP and LocalSend compatibility." data-i18n-alt="altSettings">
+        <figcaption data-i18n="capSettings">Flip the window over for Settings, such as the network.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/settings-look.webp" width="1200" height="704" loading="lazy" decoding="async" alt="Appearance settings: Auto, Light or Dark, Solid or Glass with transparency and blur, and the six styles." data-i18n-alt="altLook">
+        <figcaption data-i18n="capLook">Six styles, each light or dark.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/glass.webp" width="1200" height="704" loading="lazy" decoding="async" alt="The Glide style with the Glass material: the flight log panel lets the sky behind it show through." data-i18n-alt="altGlass">
+        <figcaption data-i18n="capGlass">Glass: surfaces let the stage show through.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="shots/solid.webp" width="1200" height="704" loading="lazy" decoding="async" alt="The same view with the Solid material: the flight log panel is opaque." data-i18n-alt="altSolid">
+        <figcaption data-i18n="capSolid">Solid: the same surfaces, opaque.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="download" class="download" aria-labelledby="download-title">
+    <h2 id="download-title" data-i18n="get">Get Hopdrop</h2>
+    <div class="platforms" data-platforms></div>
+    <p class="small links">
+      <a href="https://github.com/hopdropapp/hopdrop/releases" rel="noopener" data-i18n="allReleases">All releases</a>
+      <a href="https://github.com/hopdropapp/hopdrop/blob/main/apple/CHANGELOG.md" rel="noopener" data-i18n="macChanges">What’s new for Mac</a>
+      <a href="https://github.com/hopdropapp/hopdrop/blob/main/windows/CHANGELOG.md" rel="noopener" data-i18n="winChanges">What’s new for Windows</a>
+    </p>
+  </section>
 </main>
-<footer><span data-i18n="footer">This site is static and has no analytics. Invite links keep everything after # on your device.</span></footer>
+<footer>
+  <p class="links">
+    <a href="https://github.com/hopdropapp/hopdrop" rel="noopener" data-i18n="footSource">Source code</a>
+    <a href="https://github.com/hopdropapp/hopdrop/releases" rel="noopener" data-i18n="footReleases">Releases</a>
+    <a href="https://github.com/hopdropapp/hopdrop/blob/main/apple/CHANGELOG.md" rel="noopener" data-i18n="footMacLog">macOS changelog</a>
+    <a href="https://github.com/hopdropapp/hopdrop/blob/main/windows/CHANGELOG.md" rel="noopener" data-i18n="footWinLog">Windows changelog</a>
+    <a href="https://github.com/hopdropapp/hopdrop/issues" rel="noopener" data-i18n="footIssues">Report a problem</a>
+  </p>
+  <p data-i18n="license">Open source under the MIT or Apache-2.0 license, at your option.</p>
+  <p data-i18n="footer">This site is static and has no analytics. Invite links keep everything after # on your device.</p>
+</footer>
 <script src="site.js"></script>
 </body>
 </html>
